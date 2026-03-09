@@ -1,0 +1,42 @@
+{%extends 'base.html' %}
+{%block base%}
+
+<!-- component -->
+<div class="text-gray-900 bg-gray-200">
+    <div class="p-4 flex">
+        <h1 class="text-3xl">Users</h1>
+    </div>
+    <div class="px-3 py-4 flex justify-center">
+        <table class="w-full text-md bg-white shadow-md rounded mb-4">
+            <tbody>
+                <tr class="border-b">
+                    <th class="text-left p-3 px-5">Job_title</th>
+                    <th class="text-left p-3 px-5">Created_at</th>
+                    <th class="text-left p-3 px-5">Update</th>
+                    <th class="text-left p-3 px-5">Delete</th>
+                    <th></th>
+                </tr>
+                {% for i in form %}
+                <tr class="border-b hover:bg-orange-100 bg-gray-100">
+                    <td class="p-3 px-5">
+                        {{i.job_title}}
+                    </td>
+                    <td class="p-3 px-5">
+                        {{i.created_at}}
+                    </td>
+                    <td class="p-3 px-5 border border-2 bg-blue-600">
+                        <a href="{% url 'jobupdate' i.id %}">Update</a>
+                    </td>
+                    <td class="p-3 px-5 border border-2 w-50 bg-red-600">
+                        <a href="{% url 'jobdelete' i.id %}">Delete</a>
+                    </td>
+
+                </tr>
+                {% endfor%}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{%endblock base%}

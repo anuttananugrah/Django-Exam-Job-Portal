@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Responsive Tailwind Navbar</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+
+    <body class="bg-gray-100">
+
+        <nav class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0 text-white text-2xl font-bold">
+                        MyBrand
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-6 text-white font-medium">
+                        <a href="{% url 'dashboard' %}" class="hover:text-yellow-300 transition">Home</a>
+                        <a href="{% url 'jobdata' %}" class="hover:text-yellow-300 transition">Add Jobs</a>
+                        <a href="{% url 'update_edit' %}" class="hover:text-yellow-300 transition">My Listing</a>
+                        <a href="#" class="hover:text-yellow-300 transition">Contact</a>
+                    </div>
+
+                    <!-- Desktop Button -->
+                    <div class="hidden md:block">
+                        <a href="#"
+                            class="bg-white text-indigo-700 px-4 py-2 rounded-xl hover:bg-yellow-300 transition-all font-semibold">
+                            Get Started
+                        </a>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden">
+                        <button id="menu-toggle" class="text-white focus:outline-none text-2xl">
+                            ☰
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden px-4 pb-4 space-y-2 text-white font-medium">
+                <a href="{% url 'dashboard' %}" class="block hover:text-yellow-300 transition">Home</a>
+                <a href="{% url 'jobdata' %}" class="block hover:text-yellow-300 transition">Add Jobs</a>
+                <a href="{% url 'update_edit' %}" class="block hover:text-yellow-300 transition">My Listing</a>
+                <a href="#" class="block hover:text-yellow-300 transition">Contact</a>
+                <a href="#"
+                    class="block bg-white text-indigo-700 text-center px-4 py-2 rounded-xl hover:bg-yellow-300 transition-all font-semibold mt-2">
+                    Get Started
+                </a>
+            </div>
+        </nav>
+
+        <script>
+            const toggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            toggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        </script>
+        {%block base%}
+        {%endblock base%}
+    </body>
+
+    </html>
